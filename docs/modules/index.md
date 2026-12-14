@@ -2,16 +2,14 @@
 
 **Status:** Planned. No live application code created here yet. Independent repo with React+Vite+TypeScript. No Turborepo/Nx.
 
-| Feature module | Scope | Acceptance |
+| Feature module | Design | Scope |
 |---|---|---|
-| Identity UI shell | Accessible responsive layout, language/locale, common error state | Keyboard/screen-reader, no secret exposure |
-| Registration | Individual user creation only, terms, email verify | Zero-org valid; no business KYB fields |
-| Login and authorization UI | IdP-hosted sign-in and redirect support | Proper code+PKCE state and return URL validation |
-| Verification and account recovery | Resend verify, recover/reset, expiry, anti-enumeration | Rate limits backend enforced and replay denial |
-| MFA/passkey screens | Enrollment, challenges, recovery | Backend/IdP verifies factors; accessible fallback |
-| Session and device management | Active sessions, logout/revoke, safe redirects | Session revocation across clients |
-| App handoff | Allowlisted Atlas Web/Portal/AI/mobile redirect | No tokens in query/hash, verified redirect origins |
-| API contracts | Java auth/IdP typed frontend clients | No local duplicate credential database |
+| Identity Shell | [Design](./identity-shell-design.md) | Authorization UI, allowlisted handoff and shared secure presentation |
+| Registration and Verification | [Design](./registration-verification-design.md) | Individual registration and email verification |
+| Login and Recovery | [Design](./login-recovery-design.md) | Login, password recovery, MFA/passkey challenges |
+| Sessions and Devices | [Design](./session-devices-design.md) | Session/device views and revocation |
+
+All modules follow [the shared-port, command/query, and event rules](../architecture/module-boundaries-and-messaging.md).
 
 ## Phase order
 1. Specify IdP/Java server authority, client registration and token/session scheme.
