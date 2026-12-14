@@ -19,6 +19,8 @@ This UI can be hosted at a central auth origin. Atlas Web, Storefront Portal, mo
 ## DDD/CQRS boundaries
 UI auth screens are not a financial business domain. Use DDD vocabulary for pure state machines and use cases; **do not** introduce full command/event buses for every input field, form submit or HTTP request. Separation of read-only session view from actions is sufficient CQRS where beneficial.
 
+Every documented feature owns the four layers. Cross-module reads use `src/shared/ports`; cross-module local state changes use typed events. Browser events are non-durable and never replace the Java/IdP command or its authoritative response. See [module boundaries and messaging](module-boundaries-and-messaging.md).
+
 ## Cross-repository contracts
 This frontend consumes Java/IdP identity contracts and exposes no private DB. Atlas Web/Storefront Portal must not import its source components; they redirect to central UI. Version externally visible auth routes and errors deliberately; document client registration/recovery flows and backwards-compatible redirects.
 
