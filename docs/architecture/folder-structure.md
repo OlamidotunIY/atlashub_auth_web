@@ -15,22 +15,18 @@ atlashub_auth_web/
 │   │   ├── composition/             # inject gateway implementations
 │   │   └── styles/
 │   ├── shared/
-│   │   ├── domain/                  # e.g. safe redirect target VO
-│   │   ├── application/             # common error/result/policy abstractions
-│   │   ├── infrastructure/          # HTTP client, runtime config, telemetry
+│   │   ├── ports/                   # cross-module read-only interfaces
+│   │   ├── contracts/               # neutral IDs/results/event envelope
+│   │   ├── events/                  # typed, process-local event bus
 │   │   └── presentation/            # buttons, input, layouts, a11y primitives
-│   └── features/
-│       ├── registration/
-│       │   ├── domain/              # journey/rules, no React imports
-│       │   ├── application/         # ports + RegisterIndividual use case
-│       │   ├── infrastructure/      # Java/IdP adapters
-│       │   └── presentation/        # page/form/hook
-│       ├── login/
-│       ├── email-verification/
-│       ├── account-recovery/
-│       ├── mfa-passkeys/
-│       ├── sessions/
-│       └── authorization-consent/
+│   └── modules/
+│       └── <feature>/
+│           ├── domain/
+│           ├── application/
+│           │   ├── commands/
+│           │   └── queries/
+│           ├── infrastructure/
+│           └── presentation/
 ├── tests/
 │   ├── contract/
 │   ├── e2e/
@@ -42,9 +38,9 @@ atlashub_auth_web/
 
 ## Import direction
 - Domain imports no React, router, network, browser APIs or application code. Pure typed policies/value objects.
-- Application imports domain and ports (defined inward); never JSX or fetch implementation.
+- Application imports domain and module-private ports; never JSX or fetch implementation. Cross-module read ports live in `shared/ports`.
 - Infrastructure imports inward interfaces and implements adapters. Presentation calls application use cases/view-model hooks.
-- `app/composition` instantiates actual adapters. Features must not import other features' infrastructure or presentation directly; share public application ports or shared contracts.
+- `app/composition` instantiates actual adapters. Modules never import another module's source. Cross-module reads use shared read-only ports; state-change coordination uses typed local events.
 - Keep React components lean, pages compose flows, state machines/use cases decide navigation conditions; server always determines real auth success.
 - No duplicate `LoginService` in Atlas Web or Storefront Portal; those frontends need guards/SSO redirect handling only.
 
