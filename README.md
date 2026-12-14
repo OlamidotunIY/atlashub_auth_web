@@ -42,6 +42,7 @@ Use **feature-oriented DDD + Clean Architecture + Hexagonal ports/adapters** for
 - [Engineering/security rules](docs/guidelines/engineering-rules.md)
 - [Testing and deployment requirements](docs/guidelines/testing-release.md)
 - [Module-by-module implementation backlog](docs/modules/index.md)
+- [Module boundaries, shared read ports, commands, queries and events](docs/architecture/module-boundaries-and-messaging.md)
 
 No Turborepo/Nx. These are **design rules**; implementation, IdP-backed SSO and migrations remain pending.
 
